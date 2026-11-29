@@ -1,6 +1,6 @@
 # nest overlay
 
-[![Number of ebuilds: 1671](https://img.shields.io/badge/ebuild-1671-orange.svg)](https://img.shields.io/badge/ebuild-1671-orange.svg)
+[![Number of ebuilds: 1672](https://img.shields.io/badge/ebuild-1672-orange.svg)](https://img.shields.io/badge/ebuild-1672-orange.svg)
 [![GitHub repo size in bytes](https://img.shields.io/github/repo-size/SpiderX/portage-overlay.svg)](https://img.shields.io/github/repo-size/SpiderX/portage-overlay.svg)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/2323/badge)](https://www.bestpractices.dev/en/projects/2323/passing)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
@@ -1604,6 +1604,7 @@ This overlay consists of an [Gentoo Portage](https://www.gentoo.org/) ebuilds fo
 *   media-sound/[sayonara](https://sayonara-player.com) | Small, clear and fast Qt-based audio player
 *   media-sound/[spotifyd](https://github.com/Spotifyd/spotifyd) | A spotify daemon
 *   media-sound/[spotify-qt](https://github.com/kraxarn/spotify-qt) | Lightweight Spotify client using Qt
+*   media-sound/[spotify-soloist](https://developer.spotify.com/documentation/soloist) | Headless Spotify Connect receiver and command-line client
 *   media-radio/[krudio](https://github.com/alexyalinc/krudio) | Radio tray for linux on QT
 *   media-radio/[liquidsoap](https://github.com/savonet/liquidsoap) | A swiss-army knife for multimedia streaming, used for netradios
 *   media-video/[kooha](https://github.com/SeaDve/Kooha) | GTK4 screen recorder for Wayland

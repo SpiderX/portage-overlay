@@ -1,0 +1,15 @@
+[Unit]
+Description=Soloist Spotify Connect receiver
+After=pipewire.service pulseaudio.service wireplumber.service
+
+[Service]
+Type=simple
+Environment="SOLOIST_DEVICE_NAME=%H"
+Environment="SOLOIST_OPTS="
+EnvironmentFile=-%h/.config/soloist/soloist.conf
+ExecStart=/usr/bin/soloist --device-name ${SOLOIST_DEVICE_NAME} $SOLOIST_OPTS
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

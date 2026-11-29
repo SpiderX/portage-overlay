@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="Soloist Spotify Connect receiver"
+
+command="/usr/bin/soloist"
+command_args="--device-name \"${SOLOIST_DEVICE_NAME:-$(hostname)}\" ${SOLOIST_OPTS}"
+supervisor="supervise-daemon"
+
+respawn_delay=5
+respawn_max=5
+respawn_period=60
+
+depend() {
+	use pipewire pulseaudio wireplumber
+}

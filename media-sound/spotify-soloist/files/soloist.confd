@@ -1,0 +1,10 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# Spotify Connect device name.
+# Defaults to the system hostname.
+#SOLOIST_DEVICE_NAME="Living Room"
+
+# Additional command-line arguments.
+#SOLOIST_OPTS="--cache-size 1024 --initial-volume 40"
+SOLOIST_OPTS=""
