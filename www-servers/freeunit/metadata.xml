@@ -18,6 +18,7 @@
 	</longdescription>
 	<use>
 		<flag name="go">Support for Go</flag>
+		<flag name="jit">Enable PCRE JIT support</flag>
 		<flag name="njs">Support for NGINX JavaScript</flag>
 		<flag name="nodejs">Support for NodeJS</flag>
 		<flag name="otlp">Support for OpenTelemetry</flag>
@@ -25,6 +26,7 @@
 		<flag name="php8-4">Support for PHP 8.4</flag>
 		<flag name="php8-5">Support for PHP 8.5</flag>
 		<flag name="regex">Enable regex support</flag>
+		<flag name="systemtap">Enable User-Level Statically Defined Tracing (USDT) probes</flag>
 		<flag name="tools">Install command-line tools</flag>
 		<flag name="wasm">Support for WebAssembly</flag>
 	</use>

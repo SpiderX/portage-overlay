@@ -5,9 +5,9 @@ EAPI=8
 
 CARGO_OPTIONAL=1
 CRATES=""
-LLVM_COMPAT=( {16..22} )
+LLVM_COMPAT=( {20..23} )
 PYTHON_COMPAT=( python3_{12..15} )
-RUST_MIN_VER="1.94.0"
+RUST_MIN_VER="1.95.0"
 USE_RUBY="ruby32 ruby33 ruby34"
 
 inherit cargo edo flag-o-matic java-pkg-opt-2 llvm-r2 python-single-r1 readme.gentoo-r1 \
@@ -19,15 +19,15 @@ declare -a JARS=(
 	"jetty-http-9.4.58.v20250814:/usr/share/jetty-http/lib/jetty-http.jar"
 	"jetty-server-9.4.58.v20250814:/usr/share/jetty-server/lib/jetty-server.jar"
 	"jetty-util-9.4.58.v20250814:/usr/share/jetty-util/lib/jetty-util.jar"
-	"tomcat-api-9.0.121:/usr/share/tomcat-api-9/lib/tomcat-api.jar"
-	"tomcat-jasper-9.0.121:/usr/share/tomcat-jasper-9/lib/tomcat-jasper.jar"
-	"tomcat-jasper-el-9.0.121:/usr/share/tomcat-jasper-el-9/lib/tomcat-jasper-el.jar"
-	"tomcat-jsp-api-9.0.121:/usr/share/tomcat-jsp-api-2.3/lib/tomcat-jsp-api.jar"
-	"tomcat-juli-9.0.121:/usr/share/tomcat-juli-9/lib/tomcat-juli.jar"
-	"tomcat-util-9.0.121:/usr/share/tomcat-util-9/lib/tomcat-util.jar"
-	"tomcat-util-scan-9.0.121:/usr/share/tomcat-util-scan-9/lib/tomcat-util-scan.jar"
-	"tomcat-servlet-api-9.0.121:/usr/share/tomcat-servlet-api-4.0/lib/tomcat-servlet-api.jar"
-	"tomcat-el-api-9.0.121:/usr/share/tomcat-el-api-3.0/lib/tomcat-el-api.jar"
+	"tomcat-api-9.0.122:/usr/share/tomcat-api-9/lib/tomcat-api.jar"
+	"tomcat-jasper-9.0.122:/usr/share/tomcat-jasper-9/lib/tomcat-jasper.jar"
+	"tomcat-jasper-el-9.0.122:/usr/share/tomcat-jasper-el-9/lib/tomcat-jasper-el.jar"
+	"tomcat-jsp-api-9.0.122:/usr/share/tomcat-jsp-api-2.3/lib/tomcat-jsp-api.jar"
+	"tomcat-juli-9.0.122:/usr/share/tomcat-juli-9/lib/tomcat-juli.jar"
+	"tomcat-util-9.0.122:/usr/share/tomcat-util-9/lib/tomcat-util.jar"
+	"tomcat-util-scan-9.0.122:/usr/share/tomcat-util-scan-9/lib/tomcat-util-scan.jar"
+	"tomcat-servlet-api-9.0.122:/usr/share/tomcat-servlet-api-4.0/lib/tomcat-servlet-api.jar"
+	"tomcat-el-api-9.0.122:/usr/share/tomcat-el-api-3.0/lib/tomcat-el-api.jar"
 )
 
 DESCRIPTION="Dynamic web and application server"
@@ -38,60 +38,67 @@ SRC_URI="https://github.com/freeunitorg/${PN}/archive/${PV}.tar.gz -> ${P}.tar.g
 LICENSE="Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD CDLA-Permissive-2.0 ISC MIT Unicode-3.0 ZLIB"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="brotli debug go ipv6 java njs nodejs pcre perl php8-3 php8-4 php8-5 otlp +python +regex ruby ssl test threads tools wasm zlib zstd"
-REQUIRED_USE="|| ( perl php8-3 php8-4 php8-5 python ruby )
+IUSE="brotli debug go hardened ipv6 java jit njs nodejs pcre perl php8-3 php8-4 php8-5 otlp +python +regex ruby ssl systemtap test threads tools wasm zlib zstd"
+REQUIRED_USE="|| ( go java nodejs perl php8-3 php8-4 php8-5 python ruby )
+	jit? ( pcre )
 	njs? ( ssl )
 	otlp? ( ssl )
 	pcre? ( regex )
 	python? ( ${PYTHON_REQUIRED_USE} )"
 RESTRICT="!test? ( test )"
 
-CDEPEND="${PYTHON_DEPS}"
+CDEPEND="virtual/libcrypt:0=
+	brotli? ( app-arch/brotli:= )
+	njs? ( dev-libs/njs:= )
+	pcre? ( dev-libs/libpcre2:=[jit?] )
+	perl? ( dev-lang/perl:= )
+	php8-3? ( dev-lang/php:8.3=[embed,threads?] )
+	php8-4? ( dev-lang/php:8.4=[embed,threads?] )
+	php8-5? ( dev-lang/php:8.5=[embed,threads?] )
+	python? ( ${PYTHON_DEPS} )
+	ruby? ( ${RUBY_DEPS} )
+	ssl? ( dev-libs/openssl:0= )
+	zlib? ( virtual/zlib:= )
+	zstd? ( app-arch/zstd:= )"
 CP_DEPEND="~dev-java/classgraph-4.8.186:0
 	dev-java/eclipse-ecj:4.26
 	~dev-java/jetty-http-9.4.58_p20250814:0
 	~dev-java/jetty-server-9.4.58_p20250814:0
 	~dev-java/jetty-util-9.4.58_p20250814:0
-	~dev-java/tomcat-api-9.0.121:9
-	~dev-java/tomcat-el-api-9.0.121:3.0
-	~dev-java/tomcat-jasper-9.0.121:9
-	~dev-java/tomcat-jasper-el-9.0.121:9
-	~dev-java/tomcat-jsp-api-9.0.121:2.3
-	~dev-java/tomcat-juli-9.0.121
-	~dev-java/tomcat-servlet-api-9.0.121:4.0
-	~dev-java/tomcat-util-9.0.121:9
-	~dev-java/tomcat-util-scan-9.0.121:9"
-DEPEND="virtual/libcrypt:0=
+	~dev-java/tomcat-api-9.0.122:9
+	~dev-java/tomcat-el-api-9.0.122:3.0
+	~dev-java/tomcat-jasper-9.0.122:9
+	~dev-java/tomcat-jasper-el-9.0.122:9
+	~dev-java/tomcat-jsp-api-9.0.122:2.3
+	~dev-java/tomcat-juli-9.0.122
+	~dev-java/tomcat-servlet-api-9.0.122:4.0
+	~dev-java/tomcat-util-9.0.122:9
+	~dev-java/tomcat-util-scan-9.0.122:9"
+DEPEND="${CDEPEND}
 	go? ( dev-lang/go:0= )
 	java? ( ${CP_DEPEND}
 		>=virtual/jdk-11:= )
-	njs? ( dev-libs/njs:= )
-	nodejs? ( ${CDEPEND}
-		net-libs/nodejs:=[npm] )
-	perl? ( dev-lang/perl:= )
-	php8-3? ( dev-lang/php:8.3=[embed,threads?] )
-	php8-4? ( dev-lang/php:8.4=[embed,threads?] )
-	php8-5? ( dev-lang/php:8.5=[embed,threads?] )
-	python? ( ${CDEPEND} )
-	ruby? ( ${RUBY_DEPS} )
-	ssl? ( dev-libs/openssl:0= )"
-RDEPEND="${DEPEND}
+	nodejs? ( net-libs/nodejs:=[npm] )"
+RDEPEND="${CDEPEND}
 	acct-user/freeunit
 	acct-group/freeunit
 	java? ( ${CP_DEPEND}
-		>=virtual/jre-11:= )"
+		>=virtual/jre-11:= )
+	nodejs? ( net-libs/nodejs:= )"
 BDEPEND="sys-apps/which
 	virtual/pkgconfig
+	nodejs? ( ${PYTHON_DEPS} )
 	otlp? ( ${RUST_DEPEND} )
-	wasm? ( ${RUST_DEPEND}
-		$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}') )
-	test? ( ${CDEPEND}
+	systemtap? ( dev-debug/systemtap )
+	test? ( ${PYTHON_DEPS}
+		${RUST_DEPEND}
 		$(python_gen_cond_dep 'dev-python/pyopenssl[${PYTHON_USEDEP}]' python3_{12..15})
 		ruby? ( dev-ruby/rack
-			dev-ruby/securerandom ) )"
+			dev-ruby/securerandom ) )
+	wasm? ( ${RUST_DEPEND}
+		$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}') )"
 
-PATCHES=( "${FILESDIR}/${PN}"-1.35.5-cflags.patch
-	"${FILESDIR}/${PN}"-1.35.5-configure.patch
+PATCHES=( "${FILESDIR}/${PN}"-1.37.2-configure.patch
 	"${FILESDIR}/${PN}"-1.36.1-nodejs.patch
 	"${FILESDIR}/${PN}"-1.36.1-tests.patch )
 
@@ -101,12 +108,6 @@ DOC_CONTENTS="This package does not install the unitctl command-line client.\\n
 If you need the unitctl utility, install app-admin/unitctl-bin\\n\\n"
 
 EPYTEST_PLUGINS=()
-EPYTEST_DESELECT=(
-	# sigterm
-	test/test_perl_application.py::test_perl_application_threads
-	# flacky
-	test/test_respawn.py::test_respawn_router
-)
 
 pkg_setup() {
 	use java && java-pkg-opt-2_pkg_setup
@@ -159,12 +160,16 @@ src_configure() {
 		--user=freeunit \
 		"$(usex brotli --brotli --no-brotli)" \
 		"$(usex debug --debug --no-debug)" \
+		"$(usex hardened --hardening=strict --no-hardening)" \
 		"$(usex ipv6 ipv6 --no-ipv6)" \
+		"$(usex jit --regex-jit --no-regex-jit)" \
 		"$(usex njs --njs --no-njs)" \
 		"$(usex otlp --otel --no-otel)" \
 		"$(usex pcre pcre --no-pcre2)" \
 		"$(usex regex regex --no-regex)" \
 		"$(usex ssl --openssl --no-openssl)" \
+		"$(usex systemtap --usdt --no-usdt)" \
+		"$(usex test --tests --no-tests)" \
 		"$(usex zlib --zlib --no-zlib)" \
 		"$(usex zstd --zstd --no-zstd)"
 
@@ -184,7 +189,7 @@ src_configure() {
 
 	# each module is configured separately after the core configuration
 	use go     && edo ./configure go --go-path=/usr/lib/go
-	use java   && edo ./configure java
+	use java   && edo ./configure java --jars="${EPREFIX}/usr/share/freeunit/lib"
 	use nodejs && edo ./configure nodejs --node-gyp=/usr/"$(get_libdir)"/node_modules/npm/bin/node-gyp-bin/node-gyp
 	use perl   && edo ./configure perl
 	use python && edo ./configure python
@@ -201,8 +206,12 @@ src_configure() {
 }
 
 src_compile() {
-	default
-	use test && cargo_src_compile --manifest-path test/fake_upstream/Cargo.toml
+	# use emake explicitly to enable verbose compiler output
+	emake V=1
+	if use test ; then
+		emake V=1 tests
+		cargo_src_compile --manifest-path test/fake_upstream/Cargo.toml
+	fi
 }
 
 src_test() {
@@ -249,9 +258,13 @@ src_install() {
 	readme.gentoo_create_doc
 
 	if use java ; then
-		edo rm -rf "${ED}"/usr/"$(get_libdir)"/freeunit/*.jar
-		java-pkg_jarinto /usr/share/freeunit/lib
-		java-pkg_dojar build/{nginx-unit-jsc,websocket-api}-java-"${PV}".jar
+		local jar
+
+		# replace bundled third-party JARs with symlinks to system-provided JARs
+		for jar in "${JARS[@]}" ; do
+			rm "${ED}"/usr/share/freeunit/lib/"${jar%%:*}".jar || die
+			dosym -r "${jar#*:}" /usr/share/freeunit/lib/"${jar%%:*}".jar
+		done
 	fi
 
 	use tools && dobin tools/unitc
