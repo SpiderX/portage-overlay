@@ -32,8 +32,6 @@ RDEPEND="${DEPEND}
 BDEPEND="virtual/pkgconfig
 	$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}')"
 
-#QA_FLAGS_IGNORED="usr/bin/spotifyd"
-
 pkg_setup() {
 	rust_pkg_setup
 	llvm-r2_pkg_setup
@@ -81,6 +79,12 @@ src_configure() {
 		$(usev milkdrop)
 	)
 	cargo_src_configure --no-default-features
+}
+
+src_test() {
+	# the test suite creates numerous asynchronous runtimes
+	ulimit -Sn 65536 || die
+	cargo_src_test
 }
 
 src_install() {
