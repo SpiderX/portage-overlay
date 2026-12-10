@@ -8,7 +8,7 @@ EAPI=8
 LLVM_COMPAT=( {20..24} )
 RUST_MIN_VER="1.98.0"
 
-inherit cargo desktop git-r3 llvm-r2 xdg virtualx
+inherit cargo desktop git-r3 llvm-r2 xdg
 
 DESCRIPTION="Native Spotify client"
 HOMEPAGE="https://github.com/crmne/spotifast"
@@ -84,7 +84,8 @@ src_configure() {
 src_test() {
 	# the test suite creates numerous asynchronous runtimes
 	ulimit -n 4096 || die
-	virtx cargo_src_test
+	# avoid exceeding the Unix-domain socket path length limit
+	TMPDIR=/tmp cargo_src_test
 }
 
 src_install() {
