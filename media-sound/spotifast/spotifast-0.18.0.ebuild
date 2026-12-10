@@ -57,7 +57,7 @@ declare -A GIT_CRATES=(
 	[winit]='https://github.com/crmne/winit;87de1de06e4561e7a77a1f05ab337fbaac4adbb9;winit-%commit%'
 )
 
-inherit cargo desktop llvm-r2 xdg
+inherit cargo desktop llvm-r2 xdg virtualx
 
 DESCRIPTION="Native Spotify client"
 HOMEPAGE="https://github.com/crmne/spotifast"
@@ -130,8 +130,8 @@ src_configure() {
 
 src_test() {
 	# the test suite creates numerous asynchronous runtimes
-	ulimit -Sn 65536 || die
-	cargo_src_test
+	ulimit -n 4096 || die
+	virtx cargo_src_test
 }
 
 src_install() {
