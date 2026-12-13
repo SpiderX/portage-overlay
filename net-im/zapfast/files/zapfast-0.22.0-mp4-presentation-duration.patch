@@ -1,0 +1,42 @@
+--- ../src/animation.rs	2026-12-13 22:37:01.314559303 +0200
++++ ../src/animation.rs	2026-12-13 22:38:09.659131746 +0200
+@@ -608,7 +608,7 @@
+             track.track_id(),
+             u64::from(track.timescale().max(1)),
+             edit_shift(track) as i64,
+-            track.duration(),
++            presentation_duration(track, mp4.timescale()),
+             track.sequence_parameter_set().ok()?.to_vec(),
+             track.picture_parameter_set().ok()?.to_vec(),
+             track.sample_count(),
+@@ -838,6 +838,30 @@
+         .unwrap_or(0)
+ }
+ 
++/// Returns the edited presentation duration when a simple edit list
++/// defines it, otherwise falls back to the media duration.
++fn presentation_duration(track: &mp4::Mp4Track, movie_timescale: u32) -> Duration {
++    if let Some(elst) = track
++        .trak
++        .edts
++        .as_ref()
++        .and_then(|edts| edts.elst.as_ref())
++        && let [entry] = elst.entries.as_slice()
++        && entry.media_time != u64::from(u32::MAX)
++        && entry.media_time != u64::MAX
++        && entry.media_rate == 1
++        && entry.media_rate_fraction == 0
++        && entry.segment_duration > 0
++        && movie_timescale > 0
++    {
++        return Duration::from_secs_f64(
++            entry.segment_duration as f64 / f64::from(movie_timescale),
++        );
++    }
++
++    track.duration()
++}
++
+ pub(crate) fn push_annex_b(out: &mut Vec<u8>, nal: &[u8]) {
+     out.extend_from_slice(&[0, 0, 0, 1]);
+     out.extend_from_slice(nal);
