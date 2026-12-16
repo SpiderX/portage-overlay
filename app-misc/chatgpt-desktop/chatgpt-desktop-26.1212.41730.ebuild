@@ -64,17 +64,20 @@ QA_PREBUILT="opt/chatgpt/ChatGPT
 	opt/chatgpt/resources/app.asar.unpacked/node_modules/node-pty/build/Release/pty.node
 	opt/chatgpt/resources/codex
 	opt/chatgpt/resources/codex-code-mode-host
+	opt/chatgpt/resources/node
 	opt/chatgpt/resources/cua_node/bin/node
 	opt/chatgpt/resources/cua_node/bin/node_repl
 	opt/chatgpt/resources/cua_node/lib/node_modules/.bin/sky_linux_x64
-	opt/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.7
-	opt/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node
+	opt/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.8
+	opt/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.6.node
 	opt/chatgpt/resources/cua_node/lib/node_modules/@oai/cua/bin/linux/sky_linux_x64
 	opt/chatgpt/resources/cua_node/lib/node_modules/@oai/cua/dist/lib/js/oai_js_browser/dist/skill/node_modules/classic-level/prebuilds/linux-x64/classic-level.node
 	opt/chatgpt/resources/cua_node/lib/node_modules/@oai/sky/bin/linux/sky_linux_x64
 	opt/chatgpt/resources/cua_node/lib/node_modules/classic-level/prebuilds/linux-x64/classic-level.node
+	opt/chatgpt/resources/native/browser-use-peer-authorization.node
 	opt/chatgpt/resources/native/hid-topology-watcher.node
 	opt/chatgpt/resources/native/remote-control-device-key.node
+	opt/chatgpt/resources/native/shared-texture.node
 	opt/chatgpt/resources/plugins/openai-bundled/plugins/browser/node_modules/classic-level/prebuilds/linux-x64/classic-level.node
 	opt/chatgpt/resources/plugins/openai-bundled/plugins/chrome/extension-host/linux/x64/extension-host
 	opt/chatgpt/resources/plugins/openai-bundled/plugins/chrome/node_modules/classic-level/prebuilds/linux-x64/classic-level.node
