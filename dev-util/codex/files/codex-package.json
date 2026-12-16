@@ -1,0 +1,9 @@
+{
+  "layoutVersion": 1,
+  "version": "@VERSION@",
+  "target": "@TARGET@",
+  "variant": "codex",
+  "entrypoint": "bin/codex",
+  "resourcesDir": "codex-resources",
+  "pathDir": "codex-path"
+}

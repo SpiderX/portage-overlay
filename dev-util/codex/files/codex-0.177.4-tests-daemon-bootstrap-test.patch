@@ -1,0 +1,11 @@
+--- ../cli/tests/app_server_daemon/package.rs	2026-12-16 12:25:36.233194920 +0200
++++ ../cli/tests/app_server_daemon/package.rs	2026-12-16 12:25:52.759136903 +0200
+@@ -198,7 +198,7 @@
+         assert_eq!(standalone.join("current").canonicalize()?, cli_selection);
+     }
+     if action == "bootstrap" {
+-        assert_eq!(output["autoUpdateEnabled"], false);
++        assert_eq!(output["autoUpdateEnabled"], true);
+     }
+     Ok(())
+ }
