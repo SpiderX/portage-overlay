@@ -32,7 +32,7 @@ src_prepare() {
 
 	# adjust logging
 	sed -i  -e '/logDestinations/s|stdout|file|'\
-		-e '/logFile/s|: |: /var/log/medamtx/|' \
+		-e '/logFile/s|: |: /var/log/mediamtx/|' \
 		mediamtx.yml || die "sed failed for mediamtx.yml"
 }
 
@@ -53,9 +53,13 @@ src_install() {
 	dodoc api/openapi.yaml
 
 	newinitd "${FILESDIR}"/mediamtx.initd mediamtx
-	newinitd "${FILESDIR}"/mediamtx.confd mediamtx
+	newconfd "${FILESDIR}"/mediamtx.confd mediamtx
 	systemd_dounit "${FILESDIR}"/mediamtx.service
 
 	insinto /etc/logrotate.d/
 	newins "${FILESDIR}"/mediamtx.logrotate mediamtx.conf
+
+	keepdir /var/log/mediamtx
+	fowners mediamtx:mediamtx /var/log/mediamtx
+	fperms 0750 /var/log/mediamtx
 }
