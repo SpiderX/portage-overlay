@@ -1,26 +1,36 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 inherit edo git-r3 go-module systemd
 
-HLSJS_PV="1.6.13"
+HLSJS_PV="1.7.5"
+MTXUI_PV="1.0.1"
 
 DESCRIPTION="SRT / WebRTC / RTSP / RTMP / LL-HLS / MPEG-TS / RTP media server"
 HOMEPAGE="https://github.com/bluenviron/mediamtx"
 EGIT_REPO_URI="https://github.com/bluenviron/${PN}.git"
-SRC_URI="https://cdn.jsdelivr.net/npm/hls.js@v${HLSJS_PV}/dist/hls.min.js -> hls-${HLSJS_PV}.min.js"
+SRC_URI="https://cdn.jsdelivr.net/npm/hls.js@v${HLSJS_PV}/dist/hls.min.js -> hls-${HLSJS_PV}.min.js
+	https://github.com/bluenviron/mediamtx-ui/releases/download/v${MTXUI_PV}/mediamtx-ui.tar.gz
+		-> mediamtx-ui-${MTXUI_PV}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
+RESTRICT="test"
+PROPERTIES="test_network"
 
 RDEPEND="acct-group/mediamtx
 	acct-user/mediamtx"
+BDEPEND=">=dev-lang/go-1.27.0"
 
 src_unpack() {
 	git-r3_src_unpack
 	go-module_live_vendor
+
+	edo mkdir -p "${S}"/internal/ui/build
+	edo cd "${S}"/internal/ui/build
+	unpack mediamtx-ui-"${MTXUI_PV}".tar.gz
 }
 
 src_prepare() {
@@ -28,12 +38,8 @@ src_prepare() {
 
 	# place hls.min.js and set version
 	edo cp "${DISTDIR}"/hls-"${HLSJS_PV}".min.js internal/servers/hls/hls.min.js
-	edo echo "${PV}" > internal/core/VERSION
-
-	# adjust logging
-	sed -i  -e '/logDestinations/s|stdout|file|'\
-		-e '/logFile/s|: |: /var/log/mediamtx/|' \
-		mediamtx.yml || die "sed failed for mediamtx.yml"
+	# avoid a trailing newline as VERSION is embedded verbatim
+	edo echo -n "v${PV}" > internal/core/VERSION
 }
 
 src_compile() {
@@ -41,13 +47,22 @@ src_compile() {
 }
 
 src_test() {
-	ego test -work ./...
+	# avoid exceeding the Unix-domain socket path length limit
+	local -x TMPDIR=/tmp
+	# tests share TCP listening ports across packages
+	ego test -p 1 ./...
 }
 
 src_install() {
 	einstalldocs
 
 	dobin mediamtx
+
+	# adjust logging here to avoid interfere with tests
+	sed -i  -e '/logDestinations/s|stdout|file|'\
+		-e '/logFile/s|: |: /var/log/mediamtx/|' \
+		mediamtx.yml || die "sed failed for mediamtx.yml"
+
 	insinto /etc/mediamtx
 	doins mediamtx.yml
 	dodoc api/openapi.yaml
