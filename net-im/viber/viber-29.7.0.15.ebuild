@@ -8,7 +8,7 @@ CHROMIUM_LANGS="am ar bg bn ca cs da de el en-GB en-US es-419 es et fa fil fi fr
 	sk sl sr sv sw ta te th tr uk vi zh-CN zh-TW"
 MULTILIB_COMPAT=( abi_x86_64 )
 
-inherit chromium-2 desktop multilib-build pax-utils readme.gentoo-r1 unpacker xdg
+inherit chromium-2 desktop edo multilib-build pax-utils unpacker xdg
 
 DESCRIPTION="Free text and calls"
 HOMEPAGE="https://www.viber.com/en/"
@@ -18,47 +18,33 @@ S="${WORKDIR}"
 LICENSE="viber"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-IUSE="+abi_x86_64 apulse +pulseaudio +vulkan"
+IUSE="+abi_x86_64 apulse +icu +pulseaudio"
 REQUIRED_USE="^^ ( apulse pulseaudio )"
 RESTRICT="bindist mirror splitdebug"
 
-RDEPEND="app-arch/brotli:=[${MULTILIB_USEDEP}]
-	app-arch/snappy:=[${MULTILIB_USEDEP}]
+RDEPEND="app-accessibility/at-spi2-core[${MULTILIB_USEDEP}]
+	app-arch/brotli:=[${MULTILIB_USEDEP}]
+	app-arch/bzip2[${MULTILIB_USEDEP}]
 	app-arch/zstd:=[${MULTILIB_USEDEP}]
-	app-crypt/libb2[${MULTILIB_USEDEP}]
 	app-crypt/mit-krb5[${MULTILIB_USEDEP}]
-	dev-libs/double-conversion
 	dev-libs/expat[${MULTILIB_USEDEP}]
 	dev-libs/glib:2[${MULTILIB_USEDEP}]
-	dev-libs/libevent:=[${MULTILIB_USEDEP}]
-	dev-libs/libpcre2:=[${MULTILIB_USEDEP}]
-	dev-libs/libxml2-compat:2[${MULTILIB_USEDEP}]
-	dev-libs/libxslt[${MULTILIB_USEDEP}]
 	dev-libs/nspr[${MULTILIB_USEDEP}]
 	dev-libs/nss[${MULTILIB_USEDEP}]
 	dev-libs/wayland[${MULTILIB_USEDEP}]
 	media-libs/alsa-lib[${MULTILIB_USEDEP}]
 	media-libs/fontconfig:1.0[${MULTILIB_USEDEP}]
 	media-libs/freetype:2[${MULTILIB_USEDEP}]
-	media-libs/gst-plugins-bad:1.0[${MULTILIB_USEDEP}]
-	media-libs/gst-plugins-base:1.0[${MULTILIB_USEDEP}]
-	media-libs/gstreamer:1.0[${MULTILIB_USEDEP}]
 	media-libs/harfbuzz:=[${MULTILIB_USEDEP}]
-	media-libs/lcms:2[${MULTILIB_USEDEP}]
 	media-libs/libglvnd[${MULTILIB_USEDEP}]
-	media-libs/libmng:=[${MULTILIB_USEDEP}]
-	media-libs/libopenmpt[${MULTILIB_USEDEP}]
 	media-libs/libpng:=[${MULTILIB_USEDEP}]
-	media-libs/libtheora:=[${MULTILIB_USEDEP}]
-	media-libs/libwebp:=[${MULTILIB_USEDEP}]
-	media-libs/opus[${MULTILIB_USEDEP}]
-	media-libs/tiff:0=[jbig,${MULTILIB_USEDEP}]
-	media-libs/xvid[${MULTILIB_USEDEP}]
-	media-sound/wavpack[${MULTILIB_USEDEP}]
-	net-print/cups[${MULTILIB_USEDEP}]
+	media-libs/libva[${MULTILIB_USEDEP}]
+	media-libs/mesa[${MULTILIB_USEDEP}]
+	media-libs/vulkan-loader[${MULTILIB_USEDEP}]
+	media-video/pipewire[${MULTILIB_USEDEP}]
 	sys-apps/dbus[${MULTILIB_USEDEP}]
-	sys-libs/mtdev
-	sys-process/numactl[${MULTILIB_USEDEP}]
+	sys-apps/xdg-desktop-portal
+	x11-libs/cairo[glib,${MULTILIB_USEDEP}]
 	x11-libs/gdk-pixbuf:2[${MULTILIB_USEDEP}]
 	x11-libs/gtk+:3[${MULTILIB_USEDEP}]
 	x11-libs/libdrm[${MULTILIB_USEDEP}]
@@ -70,32 +56,22 @@ RDEPEND="app-arch/brotli:=[${MULTILIB_USEDEP}]
 	x11-libs/libXdamage[${MULTILIB_USEDEP}]
 	x11-libs/libXext[${MULTILIB_USEDEP}]
 	x11-libs/libXfixes[${MULTILIB_USEDEP}]
-	x11-libs/libxkbcommon[${MULTILIB_USEDEP}]
+	x11-libs/libxkbcommon[X,${MULTILIB_USEDEP}]
 	x11-libs/libxkbfile[${MULTILIB_USEDEP}]
 	x11-libs/libXrandr[${MULTILIB_USEDEP}]
 	x11-libs/libXScrnSaver[${MULTILIB_USEDEP}]
-	x11-libs/libxshmfence[${MULTILIB_USEDEP}]
 	x11-libs/libXtst[${MULTILIB_USEDEP}]
 	x11-libs/pango[${MULTILIB_USEDEP}]
-	x11-libs/tslib[${MULTILIB_USEDEP}]
-	x11-libs/xcb-util-cursor[${MULTILIB_USEDEP}]
 	x11-libs/xcb-util-image[${MULTILIB_USEDEP}]
 	x11-libs/xcb-util-keysyms[${MULTILIB_USEDEP}]
 	x11-libs/xcb-util-renderutil[${MULTILIB_USEDEP}]
 	x11-libs/xcb-util-wm[${MULTILIB_USEDEP}]
 	virtual/zlib:=[${MULTILIB_USEDEP}]
 	apulse? ( media-sound/apulse[${MULTILIB_USEDEP}] )
-	pulseaudio? (
-		media-libs/libpulse[${MULTILIB_USEDEP}]
-		media-plugins/gst-plugins-pulse[${MULTILIB_USEDEP}] )
-	vulkan? ( media-libs/vulkan-loader[${MULTILIB_USEDEP}] )
-	|| ( media-video/ffmpeg-compat:7[bluray,gsm,libsoxr,opencl,theora,twolame,vdpau,zvbi,${MULTILIB_USEDEP}]
-		media-video/ffmpeg:0/59.61.61[bluray,gsm,libsoxr,opencl,theora,twolame,vdpau,zvbi,${MULTILIB_USEDEP}] )
+	!icu? ( dev-libs/libxml2[-icu,${MULTILIB_USEDEP}] )
+	pulseaudio? ( media-libs/libpulse[${MULTILIB_USEDEP}] )
 	|| ( sys-apps/systemd[${MULTILIB_USEDEP}] sys-apps/systemd-utils[udev,${MULTILIB_USEDEP}] )"
-
-DOC_CONTENTS="Viber may crash on startup with Qt Quick rendering errors\n
-If Viber aborts on startup, try launching it with the Vulkan renderer:\n
-QSG_RHI_BACKEND=vulkan Viber\n\n"
+BDEPEND="icu? ( dev-util/patchelf )"
 
 QA_PREBUILT="opt/viber/Viber
 	opt/viber/qml/QtQuick/Window/libquickwindowplugin.so
@@ -172,7 +148,6 @@ QA_PREBUILT="opt/viber/Viber
 	opt/viber/lib/libQt6Sql.so.6
 	opt/viber/lib/libQt6QuickLayouts.so.6
 	opt/viber/lib/libQt6QuickControls2.so.6
-	opt/viber/lib/libicui18n.so.78
 	opt/viber/lib/libQt6WebEngineQuick.so.6
 	opt/viber/lib/libQt6QuickDialogs2.so.6
 	opt/viber/lib/libQt6Multimedia.so.6
@@ -214,7 +189,9 @@ QA_PREBUILT="opt/viber/Viber
 	opt/viber/lib/libQt6QuickShapes.so.6
 	opt/viber/lib/libQt6WaylandClient.so.6
 	opt/viber/lib/libQt6WebEngineQuickDelegatesQml.so.6
-	opt/viber/lib/libicuuc.so.78
+	opt/viber/lib/lib*icui18n.so.78
+	opt/viber/lib/lib*icuuc.so.78
+	opt/viber/lib/lib*icudata.so.78
 	opt/viber/lib/libssl.so.3
 	opt/viber/lib/libQt6QmlXmlListModel.so.6
 	opt/viber/lib/libQt6QuickShapesDesignHelpers.so.6
@@ -235,30 +212,44 @@ QA_PREBUILT="opt/viber/Viber
 
 src_prepare() {
 	default
+
 	pushd opt/viber/translations/qtwebengine_locales || die "pushd failed"
 	chromium_remove_language_paks
 	popd || die "popd failed"
-
-	# workaround Qt Quick OpenGL rendering crash
-	if use vulkan ; then
-		sed -i '/Exec=/s|/opt|env QSG_RHI_BACKEND=vulkan /opt|' \
-			usr/share/applications/viber.desktop || die "sed failed for vulkan"
-	fi
 
 	if use apulse ; then
 		sed -i '/Exec=/s|/opt|apulse /opt|' \
 			usr/share/applications/viber.desktop || die "sed failed for apulse"
 	fi
+
+	if use icu ; then
+		pushd opt/viber || die "pushd failed"
+
+		# avoid ABI conflicts with system ICU built without symbol renaming
+		local component file
+		for component in data uc i18n ; do
+			edo mv lib/libicu"${component}".so.78 \
+				lib/libvibericu"${component}".so.78
+			edo patchelf --set-soname libvibericu"${component}".so.78 \
+				lib/libvibericu"${component}".so.78
+		done
+
+		for file in Viber lib/libQt6Core.so.6 lib/libvibericu{uc,i18n}.so.78 ; do
+			edo patchelf --replace-needed libicudata.so.78 libvibericudata.so.78 \
+				--replace-needed libicuuc.so.78 libvibericuuc.so.78 \
+				--replace-needed libicui18n.so.78 libvibericui18n.so.78 "${file}"
+		done
+		popd || die "popd failed"
+	fi
 }
 
 src_install() {
-	newicon -s scalable usr/share/icons/hicolor/scalable/apps/Viber.svg \
-		viber.svg
+	local size
 	for size in 16 24 32 48 64 96 128 256 ; do
 		newicon -s "${size}" usr/share/viber/"${size}x${size}".png viber.png
 	done
-	dosym ../icons/hicolor/256x256/apps/viber.png \
-		/usr/share/pixmaps/viber.png
+	newicon -s scalable usr/share/icons/hicolor/scalable/apps/Viber.svg viber.svg
+	dosym ../icons/hicolor/256x256/apps/viber.png /usr/share/pixmaps/viber.png
 
 	domenu usr/share/applications/viber.desktop
 
@@ -268,15 +259,8 @@ src_install() {
 	insinto /opt/viber
 	doins -r opt/viber/.
 
-	pax-mark -m "${ED}"/opt/viber/Viber "${ED}"/opt/viber/QtWebEngineProcess
+	pax-mark -m "${ED}"/opt/viber/Viber "${ED}"/opt/viber/libexec/QtWebEngineProcess
 
 	fperms +x /opt/viber/{sentry-crash,Viber} /opt/viber/libexec/QtWebEngineProcess
 	dosym ../../opt/viber/Viber /usr/bin/Viber
-
-	readme.gentoo_create_doc
-}
-
-pkg_postinst() {
-	xdg_pkg_postinst
-	readme.gentoo_print_elog
 }

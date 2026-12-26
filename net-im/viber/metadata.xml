@@ -19,6 +19,7 @@
 	</longdescription>
 	<use>
 		<flag name="apulse">Use PulseAudio emulation for ALSA</flag>
+		<flag name="icu">Isolate bundled ICU libraries to avoid ABI conflicts with system libraries built against Gentoo ICU</flag>
 	</use>
 	<upstream>
 		<doc>https://support.viber.com</doc>
