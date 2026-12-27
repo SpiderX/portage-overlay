@@ -1,0 +1,16 @@
+Fix middle-click autoscroll over draggable album links
+Register draggable link responses with the autoscroll controller
+so they do not claim middle-click events intended for scrolling.
+--- ../src/ui/line.rs	2026-12-27 22:37:45.057763646 +0200
++++ ../src/ui/line.rs	2026-12-27 22:38:35.277137097 +0200
+@@ -122,7 +122,9 @@
+     }
+ 
+     pub(crate) fn draggable_link(&mut self, text: &str, font: FontId, color: Color32) -> Response {
+-        self.link_with_sense(text, font, color, Sense::click_and_drag())
++        let response = self.link_with_sense(text, font, color, Sense::click_and_drag());
++        crate::autoscroll::row(self.ui, &response);
++        response
+     }
+ 
+     fn link_with_sense(

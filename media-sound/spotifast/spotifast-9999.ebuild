@@ -32,6 +32,8 @@ RDEPEND="${DEPEND}
 BDEPEND="virtual/pkgconfig
 	$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}')"
 
+PATCHES=( "${FILESDIR}/${PN}-0.19.0-autoscroll.patch" )
+
 pkg_setup() {
 	rust_pkg_setup
 	llvm-r2_pkg_setup
@@ -47,13 +49,16 @@ src_prepare() {
 
 	local crate commit dir
 
-	for crate in "${!GIT_CRATES[@]}"; do
+	for crate in "${!GIT_CRATES[@]}" ; do
 		IFS=';' read -r _ commit dir <<< "${GIT_CRATES[${crate}]}"
 		dir="${WORKDIR}/${dir//%commit%/${commit}}"
 
 		sed -i -e "/^\[patch\.crates-io\]/,\$s|^${crate} = { git = .* }|${crate} = { path = \"${dir}\" }|" \
 			Cargo.toml || die
 	done
+
+	# avoid exceeding the Unix-domain socket path length limit.
+	sed -i 's/spotifast-branding-{:016x}/sf-{:016x}/' tests/branding.rs || die "sed failed for socket path"
 
 	if use milkdrop ; then
 		# use system libprojectM instead of building the bundled static library
@@ -84,8 +89,7 @@ src_configure() {
 src_test() {
 	# the test suite creates numerous asynchronous runtimes
 	ulimit -n 4096 || die
-	# avoid exceeding the Unix-domain socket path length limit
-	TMPDIR=/tmp cargo_src_test
+	cargo_src_test
 }
 
 src_install() {
