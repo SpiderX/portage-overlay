@@ -17,4 +17,7 @@
 		<flag name="angie">Enable mime-types support for <pkg>www-servers/angie</pkg></flag>
 		<flag name="nginx">Enable mime-types support for <pkg>www-servers/nginx</pkg></flag>
 	</use>
+	<upstream>
+		<remote-id type="github">InfrastructureServices/mailcap</remote-id>
+	</upstream>
 </pkgmetadata>

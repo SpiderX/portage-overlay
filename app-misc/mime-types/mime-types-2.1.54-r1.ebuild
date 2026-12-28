@@ -8,7 +8,6 @@ MY_PV=${PV//./-}
 DESCRIPTION="Provides /etc/mime.types file"
 HOMEPAGE="https://github.com/InfrastructureServices/mailcap"
 SRC_URI="https://github.com/InfrastructureServices/mailcap/archive/refs/tags/r${MY_PV}.tar.gz"
-
 S="${WORKDIR}/mailcap-r${MY_PV}"
 
 LICENSE="public-domain MIT"

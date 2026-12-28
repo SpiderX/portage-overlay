@@ -156,7 +156,7 @@ This overlay consists of an [Gentoo Portage](https://www.gentoo.org/) ebuilds fo
 *   app-misc/[jsqry-cli2-bin](https://github.com/jsqry/jsqry-cli2) | CLI tool (similar to jq) to query JSON using sane DSL
 *   app-misc/[kando-bin](https://github.com/kando-menu/kando) | A pie menu for the desktop
 *   app-misc/[mcommander](https://github.com/blue-panels/mcommander) | M-Commander, based on GNU Midnight Commander
-*   app-misc/[mime-types](https://pagure.io/mailcap) | Provides /etc/mime.types file
+*   app-misc/[mime-types](https://github.com/InfrastructureServices/mailcap) | Provides /etc/mime.types file
 *   app-misc/[mop](https://github.com/mop-tracker/mop) | Stock market tracker for hackers
 *   [![Gentoo package](https://repology.org/badge/version-for-repo/gentoo/pet.svg?header=)](https://repology.org/project/pet/versions) app-misc/[pet](https://github.com/knqyf263/pet) | Simple command-line snippet manager
 *   app-misc/[tmux-autoreload](https://github.com/b0o/tmux-autoreload) | Automatically reload your tmux config file on change
